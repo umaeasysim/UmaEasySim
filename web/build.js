@@ -1,9 +1,11 @@
-// 화면 만들기. 사용: node web/build.js sim_data.json [--web]
-// 앱용(기본): race_simulator.html 한 파일에 데이터까지 넣는다 (file:// 로 열어도 된다)
-// 웹용(--web): dist_web/ 에 index.html + data/*.json + 그림 파일로 나눈다. 코스 경로는 고른 코스 것만 받는다 (http 서버 필요)
-const fs = require('fs'), path = require('path');
+// 화면 만들기. 사용: node web/build.js sim_data.json [--web | --app]
+// 기본: 이 폴더에 race_simulator.html 과 db/ 와 version.json (file:// 로 열어도 된다)
+// --app: dist_app/ 에 설치판에 넣을 것만 모은다 (RaceSim 폴더 그대로)
+// --web: dist_web/ 에 모은다. 그림과 코스 경로를 파일로 나눠 필요할 때만 받는다 (http 서버 필요)
+// 게임 자료는 화면에 넣지 않고 db/ 에 따로 둔다. 나누는 방법은 data/pack.py
+const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
 const W = __dirname, r = f => fs.readFileSync(path.join(W, f), 'utf8');
-const [dataFile, ...flags] = process.argv.slice(2), web = flags.includes('--web');
+const [dataFile, ...flags] = process.argv.slice(2), web = flags.includes('--web'), app = flags.includes('--app');
 
 // 화면 파일 (이 순서로 한 스크립트에 이어 붙인다. 위에서 정의한 것을 아래에서 쓴다)
 const CSS = ['css/base.css', 'css/setup.css', 'css/deck.css', 'css/plague.css', 'css/race.css', 'css/analyze.css', 'css/analyze_plague.css', 'css/mashin.css', 'css/rank.css', 'css/library.css', 'css/capture.css', 'css/lib.css', 'css/deckplan.css', 'css/inherit.css', 'css/theme.css'];
@@ -18,35 +20,34 @@ const JS = [
   'app.js'];
 
 const D = JSON.parse(fs.readFileSync(dataFile, 'utf8'));
-D.worker = r('core/worker.js');
-D.capWorker = ['capture/img.js', 'capture/ocr.js', 'capture/match.js', 'capture/worker.js'].map(r).join('\n');   // 캡처 읽기. 모델은 따로 capture_ocr.js (capture/build_assets.js 로 만든다)
+const P = { wasm2: D.wasm2, ours_ver: D.ours_ver, gfont: D.gfont };   // 화면에 넣는 것. 나머지는 db/ 로 간다
+P.worker = r('core/worker.js');
+P.capWorker = ['capture/img.js', 'capture/ocr.js', 'capture/match.js', 'capture/worker.js'].map(r).join('\n');   // 캡처 읽기. 모델은 따로 capture_ocr.js (capture/build_assets.js 로 만든다)
 const js = JS.filter(f => fs.existsSync(path.join(W, f))).map(f => `// ━━ ${f} ━━\n` + r(f)).join('');
 function page(data) {
   let t = r('index.html');
-  for (const [k, v] of [['/*CSS*/', CSS.map(r).join('')], ['<!--SCREENS-->', HTML.map(r).join('')], ['<!--NOTICES-->', r('../licenses/THIRD_PARTY.txt').replace(/&/g, '&amp;').replace(/</g, '&lt;')], ['/*JS*/', js], ['/*DATA*/null', data]]) {
+  for (const [k, v] of [['/*CSS*/', CSS.map(r).join('')], ['<!--SCREENS-->', HTML.map(r).join('')], ['<!--NOTICES-->', r('../licenses/THIRD_PARTY.txt').replace(/&/g, '&amp;').replace(/</g, '&lt;')], ['/*JS*/', js], ['/*PAGE*/null', data]]) {
     if (t.split(k).length != 2) throw Error('자리 표시가 하나가 아님: ' + k);
     t = t.replace(k, () => v);
   }
   return t;
 }
 
-if (!web) {
-  const o = path.join(W, '..', 'race_simulator.html');
-  fs.writeFileSync(o, page(JSON.stringify(D).replace(/</g, '\\u003c')));
-  console.log(o, fs.statSync(o).size);
-} else {
-  // 그림(data: 주소)은 파일로, 코스 경로는 코스마다 파일로. 페이지 안의 D 는 가벼운 것만 남는다
-  const out = path.join(W, '..', 'dist_web'), mk = d => fs.mkdirSync(path.join(out, d), { recursive: true });
-  fs.rmSync(out, { recursive: true, force: true }); mk('img'); mk('paths');
-  let n = 0;
-  const img = v => { const m = /^data:image\/(\w+);base64,(.*)$/.exec(v); if (!m) return v; const f = `img/${(n++).toString(36)}.${m[1]}`; fs.writeFileSync(path.join(out, f), Buffer.from(m[2], 'base64')); return f; };
-  for (const k of ['faces', 'icons', 'supi', 'gr']) D[k] = Object.fromEntries(Object.entries(D[k] || {}).map(([a, v]) => [a, img(v)]));
-  D.sr = (D.sr || []).map(img);
-  for (const [k, v] of Object.entries(D.paths)) fs.writeFileSync(path.join(out, 'paths', k + '.gz.b64'), v);
-  D.paths = 'paths/';   // core/engine.js 가 필요할 때 받는다
-  fs.writeFileSync(path.join(out, 'index.html'), page(JSON.stringify(D).replace(/</g, '\\u003c')));
-  fs.copyFileSync(path.join(W, '..', 'capture_ocr.js'), path.join(out, 'capture_ocr.js'));
-  mk('characters'); fs.copyFileSync(path.join(W, '..', 'characters', 'characters.js'), path.join(out, 'characters', 'characters.js'));
-  fs.writeFileSync(path.join(out, '.nojekyll'), '');   // GitHub Pages 가 파일을 그대로 내보내게
-  console.log(out, fs.statSync(path.join(out, 'index.html')).size, 'images', n, 'paths', fs.readdirSync(path.join(out, 'paths')).length);
+const root = path.join(W, '..'), out = web ? path.join(root, 'dist_web') : app ? path.join(root, 'dist_app') : root;
+if (web || app) { fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out); }
+const html = path.join(out, web ? 'index.html' : 'race_simulator.html');
+fs.writeFileSync(html, page(JSON.stringify(P).replace(/</g, '\\u003c')));
+execFileSync(process.env.PYTHON || (process.platform == 'win32' ? 'python' : 'python3'), [path.join(root, 'data', 'pack.py'), dataFile, out, ...(web ? ['--web'] : [])], { stdio: 'inherit', env: { ...process.env, PYTHONUTF8: '1' } });
+if (web || app) {
+  fs.copyFileSync(path.join(root, 'capture_ocr.js'), path.join(out, 'capture_ocr.js'));
+  fs.mkdirSync(path.join(out, 'characters')); fs.copyFileSync(path.join(root, 'characters', 'characters.js'), path.join(out, 'characters', 'characters.js'));
 }
+if (web) {
+  fs.writeFileSync(path.join(out, '.nojekyll'), '');   // GitHub Pages 가 파일을 그대로 내보내게
+  // 하루 한 번 자동 업데이트 (site/update.py). config.json 의 auto 가 true 일 때만 움직인다
+  const up = (from, to) => { fs.mkdirSync(path.dirname(path.join(out, to)), { recursive: true }); fs.copyFileSync(path.join(root, from), path.join(out, to)); };
+  for (const f of ['update.py', 'check.mjs', 'config.json']) up('site/' + f, 'update/' + f);
+  for (const f of ['dbgen.py', 'pack.py']) up('data/' + f, 'update/' + f);
+  up('site/update-db.yml', '.github/workflows/update-db.yml');
+}
+console.log(html, fs.statSync(html).size);

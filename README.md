@@ -27,11 +27,11 @@ Node.js 가 필요합니다. 따로 설치할 패키지는 없습니다.
 2. 아래 `*_data.js` 를 만듭니다.
 3. 캡처 읽기를 쓰려면 모델을 넣고 `node web/capture/build_assets.js` 로 `capture_ocr.js` 를 만듭니다.
 4. 빌드합니다.
-   - `node web/build.js sim_data.json` : 파일 하나(`race_simulator.html`). 더블클릭으로 열립니다.
+   - `node web/build.js sim_data.json` : `race_simulator.html` 과 `db/`. 같은 폴더에 두고 더블클릭으로 엽니다. 파이썬도 필요합니다.
    - `node web/build.js sim_data.json --web` : 웹용 `dist_web/`. `capture_ocr.js` 가 있어야 합니다.
 5. 웹용은 `node tests/serve.js` 로 열어 봅니다.
 
-`data/build_data.py` 는 우리가 `sim_data.json` 을 만들 때 쓰는 코드입니다. 공개하지 않은 앱의 모듈(`dummy_matcher`, `race_schedule`, `global_utils`)과 자료 폴더를 쓰므로 그대로는 돌지 않습니다. 각 칸을 어떻게 채우는지 보는 참고용입니다.
+`data/build_data.py` 는 우리가 `sim_data.json` 을 만들 때 쓰는 코드입니다. 공개하지 않은 앱의 모듈(`global_utils`)과 자료 폴더를 쓰므로 그대로는 돌지 않습니다. 게임 DB 부분은 `data/dbgen.py`, 웹 자동 업데이트는 `site/` 에 있습니다. 각 칸을 어떻게 채우는지 보는 참고용입니다.
 
 ### sim_data.json 의 주요 칸
 

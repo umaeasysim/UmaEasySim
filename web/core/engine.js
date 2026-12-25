@@ -1,12 +1,12 @@
 // 엔진 연결부: 편성 → 엔진 입력(JSON) → 엔진. 엔진을 바꿀 때는 이 파일과 worker.js 만 바뀐다
-// 엔진: UmaEasyPlay 레이스 엔진(own_engine, D.wasm2 + D.master2)
+// 엔진: UmaEasyPlay 레이스 엔진(own_engine, D.wasm2). 코스는 D.ecourses, 스킬은 D.eskills
 // ENGINE 'ours' 는 저장한 마신표·캐릭터 랭킹·코스 분석의 키에 들어 있어 그대로 둔다 (바꾸면 저장 결과를 다시 계산해야 한다)
 const ENGINE='ours';
 function put(a){const p=X.alloc(a.length);new Uint8Array(X.memory.buffer).set(a,p);return[p,a.length]}
 // 엔진을 띄운다. X 는 화면이 쓰는 함수 묶음(alloc, init, add, race, batch, replay, out_len, memory)이다
-async function loadEngine(){[wasm,master]=await Promise.all([gun(D.wasm2),gun(D.master2)]);const x=(await WebAssembly.instantiate(wasm,{})).instance.exports;X=oursX(x);X.init(...put(master))}
+async function loadEngine(){const T=async z=>new TextDecoder().decode(await gun(z)),[w,c,s]=await Promise.all([gun(D.wasm2),T(D.ecourses),T(D.eskills)]);wasm=w;master=enc(`{"courses":${c},"skills":${s}}`);const x=(await WebAssembly.instantiate(wasm,{})).instance.exports;X=oursX(x);X.init(...put(master))}
 // 아래 글귀에 엔진 이름과 버전
-function engineSwitch(){if($('engName'))$('engName').textContent=`엔진: UmaEasyPlay 레이스 엔진 ${D.ours_ver||''}`}
+function engineSwitch(){if($('engName'))$('engName').textContent=`엔진: UmaEasyPlay 레이스 엔진 ${D.ours_ver||''}`;if($('dbMade'))$('dbMade').textContent=` (DB 기준 ${D.db_made})`}
 // 엔진 함수를 화면이 쓰는 모양으로 맞춘다
 // - race 가 받지 않으면(없는 코스 등) 0 이 아닌 값을 돌려주므로 오류로 바꾼다
 // - replay 의 path(경기장 그림·높낮이용)는 엔진이 비워 두므로, 게임 코스 경로 자료로 여기서 채운다

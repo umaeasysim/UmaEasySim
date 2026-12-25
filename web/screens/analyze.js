@@ -148,7 +148,7 @@ function drawAnResults(){drawQ();if($('aqMore').open)drawAnOld()}
 function drawAnOld(){drawCourseShape();drawAnKr();drawAnStyles();drawAnMix();drawAnMap();drawAnBundle();drawAnCurve();drawAnSpurt();drawAnBlock();drawAnGround();drawAnStats();drawAnSta();drawAnSkills();drawAnGates();drawAnSummary()}
 
 // ── 엔진 코스 자료(우리 엔진 형식). 없으면 게임 코스 이벤트 자료로 대신한다 ──
-async function aCourse2(id){if(!aC2&&D.master2){try{const m=JSON.parse(new TextDecoder().decode(await gun(D.master2)));aC2=m.courses?.courses||m.courses||{}}catch{aC2={}}}const c=aC2?.[id];if(c)return c;
+async function aCourse2(id){if(!aC2&&D.ecourses){try{const m=JSON.parse(new TextDecoder().decode(await gun(D.ecourses)));aC2=m.courses||m}catch{aC2={}}}const c=aC2?.[id];if(c)return c;
  const ev=EV[id].courseParams,len=COURSE[id][2],cs=ev.filter(e=>e._paramType==0).map(e=>[e._distance,Math.min(len,e._distance+e._values[1]),e._values[0]]),sl=ev.filter(e=>e._paramType==11).map(e=>[e._distance,Math.min(len,e._distance+e._values[1]),e._values[0]]);
  return{length:len,phases:[[0,len/6],[len/6,len*2/3],[len*2/3,len*5/6],[len*5/6,len]],corners:cs,straights:[],slopes:sl,position_keep_end:len*10/24,spurt_start:len*2/3,lane_max:null,fallback:true}}
 // 코스에서 읽는 사실들. 구간은 24등분(엔진과 같음): 자리 다툼은 150m 부터 9구간 시작 전까지(7구간 전에 모여야 생김), 위치 조정·지구력 온존·리드 확보는 11~15구간

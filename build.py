@@ -5,6 +5,7 @@
   python build.py ours       엔진 WASM 을 cargo 로 다시 빌드한 뒤 화면까지 (엔진 저장소를 새 버전으로 받은 뒤)
   python build.py all        엔진 + 데이터 + 화면
   python build.py ... --web  웹용: 데이터를 파일로 나눠 dist_web/ 에 (코스 경로·그림은 필요할 때 받음)
+  python build.py ... --app  설치판용: 라이트 설치 파일의 RaceSim 폴더에 넣을 것을 dist_app/ 에
 
 엔진: UmaEasyPlay 레이스 엔진(own_engine/engine). ours() 가 WASM 과 코스·스킬 자료(own_engine/engine/data 의 courses.json, skills.json)를 화면 데이터에 더한다.
 자료: data/course (코스 경로·구간·목록), data/skill (스킬 표). 출처는 data/SOURCES.txt
@@ -45,15 +46,20 @@ def ours(build):
             sys.exit('엔진 WASM 에 이 PC 의 폴더 이름이 들어 있습니다. python build.py ours 로 다시 만드세요.')
         z = lambda b: base64.b64encode(gzip.compress(b, 9, mtime=0)).decode()
         D['wasm2'] = z(open(w, 'rb').read())
-        D['master2'] = z(json.dumps({'courses': c['courses'], 'skills': s['skills']}, ensure_ascii=False, separators=(',', ':')).encode())
+        gz = lambda o: z(json.dumps(o, ensure_ascii=False, separators=(',', ':')).encode())
+        D['ecourses'] = gz(c['courses'])   # 엔진용 코스는 고정 자료, 스킬 표는 dbgen.py 가 DB 쪽에 넣는다
+        if 'eskills' not in D:   # 예전 방식으로 만든 sim_data.json
+            D['eskills'], D['ours_skills'] = gz(s['skills']), sorted(int(k) for k in s['skills'])
+        mine = json.loads(gzip.decompress(base64.b64decode(D['eskills'])))
+        if diff := [k for k in {**mine, **s['skills']} if mine.get(k) != s['skills'].get(k)]:
+            print(f'주의: 엔진 저장소의 skills.json 과 다른 스킬 {len(diff)}개. 엔진 쪽 보정이 맞으면 data/db_rules.json 의 skill_fix 에 넣으세요:', *diff[:10])
         D['ours_courses'] = sorted(int(k) for k in c['courses'])
-        D['ours_skills'] = sorted(int(k) for k in s['skills'])   # 엔진이 아는 스킬 (모르는 스킬은 화면이 예전 방식으로 잰다)
         rev = subprocess.run(['git', '-C', OWN, 'rev-parse', '--short', 'HEAD'], capture_output=True, text=True).stdout.strip()
         D['ours_ver'] = rev
         print('우리 엔진', rev, os.path.getsize(w), 'bytes')
     else:
         sys.exit('엔진 WASM 이 없습니다. python build.py ours 로 먼저 만드세요: ' + w)
-    for k in ('wasm', 'master', 'license'):   # 예전 자료 묶음에 남은 것
+    for k in ('wasm', 'master', 'master2', 'license'):   # 예전 자료 묶음에 남은 것
         D.pop(k, None)
     o = os.path.join(WORK, 'sim_data_ours.json')
     json.dump(D, open(o, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
@@ -65,8 +71,8 @@ def data():
     sh(PY, os.path.join(HERE, 'data', 'build_data.py'), APP, os.path.join(WORK, 'sim_data.json'))
 
 
-def page(web):
-    sh('node', os.path.join(HERE, 'web', 'build.js'), ours(False), *(['--web'] if web else []))
+def page(*kind):
+    sh('node', os.path.join(HERE, 'web', 'build.js'), ours(False), *kind, PYTHON=PY)
 
 
 if __name__ == '__main__':
@@ -75,4 +81,4 @@ if __name__ == '__main__':
         data()
     if 'all' in a or 'ours' in a:
         ours(True)
-    page('--web' in a)
+    page(*[x for x in a if x in ('--web', '--app')])

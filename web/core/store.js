@@ -8,6 +8,11 @@ const store={
  raw(k){try{return localStorage[KEYS[k]]}catch{return undefined}},
  setRaw(k,v){try{localStorage[KEYS[k]]=v}catch{}},
  key:k=>KEYS[k]};
+// 저장한 편성·계획·랭킹은 대회를 D.events 의 번호로 적어 둔다. DB 가 바뀌거나 날짜가 지나 순서가 달라지면 같은 회차의 새 번호로 고친다
+(()=>{const K='umaEvents',id=e=>e[0].match(/^\S+ \d+회/)?.[0]||e[0],now=D.events.map(id);let was;try{was=JSON.parse(localStorage[K])}catch{}
+ if(was?.length&&was.join()!=now.join()){const to=v=>typeof v=='number'&&v>=0?now.indexOf(was[v]):v,fix=o=>{if(!o||typeof o!='object')return;if('ev'in o&&(o.course||'season'in o)){const v=to(o.ev);o.ev=v==-1&&o.course?null:v}Object.values(o).forEach(fix)};
+  for(const k of['lineup','plan','rk','lib']){const v=store.get(k);if(v){fix(v);store.set(k,v)}}}
+ try{localStorage[K]=JSON.stringify(now)}catch{}})();
 
 // 큰 결과(마신표 idb, 캐릭터 랭킹 ridb)는 IndexedDB 에: localStorage 는 5MB 라 다른 저장이 밀려난다. 못 쓰는 환경이면 조용히 저장 없이 돈다
 const mkIdb=name=>{let db;const open=()=>db??=new Promise((ok,no)=>{const r=indexedDB.open(name,1);r.onupgradeneeded=()=>r.result.createObjectStore('r',{keyPath:'key'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}),

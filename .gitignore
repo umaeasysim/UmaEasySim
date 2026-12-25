@@ -11,3 +11,6 @@
 /fonts/
 __pycache__/
 *.log
+/dist_app/
+/db/
+/version.json
