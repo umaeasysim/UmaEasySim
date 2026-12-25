@@ -19,6 +19,7 @@ const JS = [
   'core/plan.js', 'core/lib.js', 'screens/krcmp_data.js', 'screens/analyze.js', 'screens/analyze_plague.js', 'screens/mashin_calc.js', 'screens/mashin.js', 'screens/rank_calc.js', 'screens/rank.js', 'screens/library.js', 'screens/deckplan.js', 'screens/inherit_data.js', 'screens/inherit.js', 'screens/lib.js',
   'app.js'];
 
+const NEEDS_LITE = '1.1.0';   // 이 화면이 필요로 하는 가장 낮은 라이트 앱 버전. 앱의 새 기능(sim_popup.py, simdb)에 기대게 되거나 pack.py 의 FMT 를 바꾸면 올린다
 const D = JSON.parse(fs.readFileSync(dataFile, 'utf8'));
 const P = { wasm2: D.wasm2, ours_ver: D.ours_ver, gfont: D.gfont };   // 화면에 넣는 것. 나머지는 db/ 로 간다
 P.worker = r('core/worker.js');
@@ -41,6 +42,18 @@ execFileSync(process.env.PYTHON || (process.platform == 'win32' ? 'python' : 'py
 if (web || app) {
   fs.copyFileSync(path.join(root, 'capture_ocr.js'), path.join(out, 'capture_ocr.js'));
   fs.mkdirSync(path.join(out, 'characters')); fs.copyFileSync(path.join(root, 'characters', 'characters.js'), path.join(out, 'characters', 'characters.js'));
+}
+if (app) {
+  // app.json: 라이트 앱이 시뮬레이터 프로그램만 따로 업데이트할 때 웹의 app/app.json 과 비교한다 (tools/export_public.py 가 올릴 폴더를 만든다)
+  // version.json 에 넣지 않는 까닭: pack.save 가 DB 를 바꿀 때마다 fmt 와 parts 만으로 다시 쓴다. db.js 와 img.js 는 앱이 자기 DB 로 만들므로 여기 없다
+  const sha = b => require('crypto').createHash('sha256').update(b).digest('hex');
+  const { fmt, parts } = JSON.parse(fs.readFileSync(path.join(out, 'version.json'), 'utf8'));
+  // url 은 사이트 맨 위부터. 웹에 똑같은 파일이 있으면 그것을 가리킨다
+  const files = [['race_simulator.html', 'app/race_simulator.html'], ['db/fixed.js', 'app/fixed.js'], ['db/rules.json', 'app/rules.json'], ['capture_ocr.js', 'capture_ocr.js'], ['characters/characters.js', 'characters/characters.js']]
+    .map(([file, url]) => { const b = fs.readFileSync(path.join(out, file)); return { file, url, size: b.length, sha256: sha(b) }; });
+  // fixed.js 에는 만든 날이 들어 있다. 내용이 그대로면 ver 도 그대로이게 내용으로 만든 버전을 쓴다
+  const ver = sha(files.map(f => f.file + ':' + (f.file == 'db/fixed.js' ? parts.fixed.ver : f.sha256)).join('\n')).slice(0, 10);
+  fs.writeFileSync(path.join(out, 'app.json'), JSON.stringify({ fmt, ver, made: new Date().toISOString().slice(0, 19) + 'Z', needs_lite: NEEDS_LITE, files }, null, 1));
 }
 if (web) {
   fs.writeFileSync(path.join(out, '.nojekyll'), '');   // GitHub Pages 가 파일을 그대로 내보내게

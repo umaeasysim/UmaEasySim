@@ -1,6 +1,6 @@
 // 공통: 데이터(D), 짧은 도구, 카드·코스 표
 // D 는 화면에 든 것(엔진, Worker, 글꼴)과 따로 둔 자료 파일(db/fixed.js, db.js, img.js. 만드는 곳은 data/pack.py)을 합친 것이다
-const DB_FMT=1,DB_KEEP={'55c7e24938/0dc432ee22':'2026-12-23','07028ccf97/0dc432ee22':'2026-12-23'};   // DB_KEEP: 자료를 떼어 내기 전과 내용이 같은 버전. 그때 저장한 마신표·랭킹 결과를 계속 쓴다
+const DB_FMT=1,DB_KEEP={'ffa49aa856/4f3a3ba357':'2026-12-23','978467146e/4f3a3ba357':'2026-12-23'};   // DB_KEEP: 자료를 떼어 내기 전과 내용이 같은 버전. 그때 저장한 마신표·랭킹 결과를 계속 쓴다
 const D=(()=>{const S=self.UMA_SIM||{},P=['fixed','db','img'],no=P.filter(k=>!S[k]),old=P.filter(k=>S[k]&&S[k].fmt!=DB_FMT);
  if(no.length||old.length){const e=document.getElementById('err');e.hidden=false;e.textContent=no.length?`자료 파일을 읽지 못했습니다: ${no.map(k=>`db/${k}.js`).join(', ')}. 웹이면 새로고침하고, 설치한 프로그램이면 DB 업데이트를 누르거나 다시 설치해 주세요. 저장한 덱과 프리셋은 그대로 있습니다.`:'자료와 화면의 버전이 맞지 않습니다. 웹이면 새로고침하고, 설치한 프로그램이면 프로그램을 업데이트해 주세요. 저장한 덱과 프리셋은 그대로 있습니다.';throw Error('자료 파일: '+[...no,...old])}
  const v=S.db.key+'/'+S.fixed.ver;return{...S.fixed.d,...S.db.d,...S.img.d,.../*PAGE*/null,built:DB_KEEP[v]||v,db_made:S.db.made}})();

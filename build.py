@@ -81,4 +81,5 @@ if __name__ == '__main__':
         data()
     if 'all' in a or 'ours' in a:
         ours(True)
-    page(*[x for x in a if x in ('--web', '--app')])
+    for k in [x for x in ('--web', '--app') if x in a] or [None]:   # 둘 다 주면 차례로 만든다
+        page(*[k] if k else [])
