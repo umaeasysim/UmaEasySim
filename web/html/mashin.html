@@ -1,0 +1,15 @@
+<main id="ms" hidden>
+<div class="mhd"><div class="mtop"><div><h2>마신표</h2><p id="mInfo"></p></div><div class="mrun"><button id="mGo">계산 시작</button><button id="mStop" hidden>멈추기</button></div></div>
+<div class="mcs" role="group" aria-label="마신표 코스와 조건"><label>경기장<select id="msT"></select></label><label>마장·거리<select id="msC"></select></label><label>계절<select id="msS"></select></label><label>날씨<select id="msW"></select></label><label>마장 상태<select id="msG"></select></label><label>시간대<select id="msH"></select></label><label>출전 수<select id="msN"></select></label><label class="sv">저장된 결과<select id="msR"></select></label></div>
+<div class="mcn"><b id="msNow"></b><span id="msWhy"></span><button id="msBack" hidden>계획 코스로 돌아가기</button></div>
+<div class="mpr"><div id="mBar" hidden><i></i></div><span id="mMsg" aria-live="polite"></span></div>
+<svg id="mCo" role="img"></svg><nav id="mSts" aria-label="각질"></nav></div>
+<div class="mbd"><div class="opt2"><span>정렬</span><button data-by="0">평균 마신</button><button data-by="1">조건 다 충족 시</button><button data-by="2">직접 선택</button>
+<span class="key"><i class="k1"></i>평균</span><span class="key"><i class="k2"></i>조건 다 충족 시</span><input id="mFind" type="search" placeholder="스킬 이름 (초성 가능)" aria-label="스킬 이름 찾기"><span id="mEx"></span></div>
+<div id="mRt" class="opt2" role="group" aria-label="발동률로 거르기"><label for="mRn">발동률</label><input id="mRn" type="number" min="0" max="100" step="1" inputmode="numeric"><span>% 이상</span><button data-r="0">전체</button><button data-r="30">30</button><button data-r="50">50</button><button data-r="70">70</button><button data-r="90">90</button><span id="mRw"></span></div>
+<fieldset id="mChk" hidden><legend>맞았다고 칠 조건</legend><div id="mChkL"></div><p id="mChkN"></p></fieldset>
+<div id="mTb" role="group" aria-label="스킬 종류"></div><section id="mKr"></section><div id="mG"></div><section id="mNo"></section><p id="mNote"></p></div>
+<div id="mPop" role="tooltip" hidden></div>
+<div id="mD"><div id="mK"></div><p id="mPm" aria-live="polite"></p></div>
+<dialog id="mDlg" aria-labelledby="mDh"><h2 id="mDh"></h2><div id="mDb"></div><div id="mDf"></div></dialog>
+</main>

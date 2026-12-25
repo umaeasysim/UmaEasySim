@@ -1,0 +1,61 @@
+<main id="an" hidden>
+<section class="card aqHead"><div class="aqT"><h2 id="aqTitle"></h2><span id="aInfo" class="why"></span></div>
+<div class="row"><label class="grow">대회<select id="aEv"></select></label><label>경기장<select id="aTr"></select></label><label>코스<select id="aCo"></select></label><label>날씨<select id="aWe"></select></label><label>마장<select id="aGr"></select></label><button id="aqGo" class="main">계산</button><button id="aStop" hidden>멈추기</button><span id="aMsg" class="why"></span></div>
+<p id="aqOld" class="warn" hidden></p>
+<details class="aqSet"><summary>능력치와 판 수 바꾸기</summary><div class="row aStd"><label>스피드<input id="aS0" type="number" min="1" max="2500" step="50"></label><label>스태미나<input id="aS1" type="number" min="1" max="2500" step="50"></label><label>파워<input id="aS2" type="number" min="1" max="2500" step="50"></label><label>근성<input id="aS3" type="number" min="1" max="2500" step="50"></label><label>지능<input id="aS4" type="number" min="1" max="2500" step="50"></label><label>컨디션<select id="aMo"></select></label><label>판 수<select id="aN"><option value="100">100판 (빠르게)</option><option value="300" selected>300판</option><option value="1000">1000판 (정확히)</option></select></label><button id="aStdReset">기본값</button></div></details></section>
+<section class="card aq"><h3>1. 어떤 각질이 강한가요?</h3><p id="aq1" class="aqA big"></p><div id="aqWin" class="aqWin"></div><p id="aqN1" class="why"></p></section>
+<p id="aqCur" class="aqCur"></p>
+<section class="card aq"><h3>2. 어디서 앞서고 뒤처지나요?</h3><p id="aq2" class="aqA"></p><canvas id="aqMap"></canvas><p class="why">위로 갈수록 앞이에요. 1번과 같은 경기에서 각질별 평균 위치예요.</p></section>
+<div class="aq2"><section class="card aq"><h3>3. 어떤 능력치부터 올릴까요?</h3><p id="aq3" class="aqA"></p><div id="aqStat" class="aqBars"></div><p id="aqN3" class="why"></p></section>
+<section class="card aq"><h3>4. 스태미나는 얼마나 필요한가요?</h3><p id="aq4" class="aqA"></p><div id="aqSta" class="aqCols"></div><p id="aqN4" class="why"></p></section></div>
+<section class="card aq"><h3>5. 파워는 얼마나 필요한가요? (다릿심 충분)</h3><p id="aqP" class="aqA"></p><div id="aqPas" class="aqPas"></div><div id="aqPow" class="aqCols pow"></div><p id="aqNP" class="why"></p></section>
+<section class="card aq"><h3>6. 어떤 스킬이 잘 맞나요?</h3><p id="aq5" class="aqA"></p><div id="aqSk" class="aqBars two"></div><p id="aqN5" class="why"></p><p class="why">고유기와 진화 스킬까지 보려면 마신표를 여세요.</p><div class="row"><button id="aqRk" class="main"></button><button id="aqMs"></button></div></section>
+<section class="card aq" id="apg"><h3>7. 디버프 말(역병)이 있으면 어떻게 되나요?</h3><p id="apgW" class="aqA"></p><div id="apgB" hidden>
+<div class="apgS"><h4>내 팀에 역병을 넣는 게 좋나요?</h4><p id="apg1W" class="why"></p><div id="apg1"><p id="apgA1" class="aqA"></p><div class="row" id="apgOp" role="group" aria-label="상대 역병"></div><div id="apgTm" class="apgL"></div><p id="apgN1" class="why"></p></div></div>
+<div class="apgS"><h4>어떤 역병 스킬을 달아야 하나요?</h4><p id="apgA2" class="aqA"></p><div class="apg2"><div><div class="row" id="apgPs" role="group" aria-label="역병 스킬 묶음"></div><div id="apgSk"></div><button id="apgMore" type="button"></button></div>
+<div class="apgSum"><div class="row" id="apgNn" role="group" aria-label="역병 말 수"></div><dl><dt>상대가 평균 늦어지는 거리</dt><dd id="apgLg"></dd><dt id="apgWt"></dt><dd><span id="apgWn"></span> <small id="apgW0"></small></dd></dl><p id="apgTip"></p></div></div><p id="apgN2" class="why"></p></div>
+<div class="apgS"><h4>역병은 어디서 터지나요?</h4><p id="apgA3" class="aqA"></p><div id="apgCo"></div><p class="why">보라는 속도나 가속을 깎는 스킬, 주황은 지구력을 깎는 스킬이에요. 막대는 200판에서 실제로 터진 구간이에요.</p></div>
+<div class="apgS"><h4>상대 스킬이 덜 터지나요?</h4><p id="apgA4" class="aqA"></p><div id="apgFx"></div><p class="why">상대에게 역병이 없을 때와 추천 구성 2마리를 붙였을 때, 한 판에 터진 스킬 수예요.</p></div>
+<div class="apgS"><h4>역병을 맞을 때는 어떻게 버티나요?</h4><p id="apg5W" class="why"></p><div id="apg5"><p id="apgA5" class="aqA"></p><div class="apg2 even"><div class="scrollx"><table><thead><tr><th>스태미나</th><th>역병 없음</th><th>1마리</th><th>2마리</th></tr></thead><tbody id="apgHp"></tbody></table></div><div id="apgCn" class="apgL"></div></div><p id="apgN5" class="why"></p></div></div>
+<details class="apgS" id="apgBack"><summary>역병으로 잃은 거리를 되찾는 스킬 보기</summary><p id="apgA6"></p><div id="apgBk" class="aqBars two"></div><p class="why">6번과 같은 마신표 값이고, 이미 단 기준 스킬은 뺐어요. 스킬 포인트가 빠듯하면 지금 스킬 가운데 이보다 약한 것과 바꿀 때만 이득이에요. 여러 개를 달면 값이 그대로 더해지지는 않아요.</p></details>
+</div></section>
+<details class="card" id="aqMore"><summary><b>더 자세히 볼 때</b> <span class="why">코스 모양, 상대 구성, 게이트, 마장, 스퍼트, 스탯 곡선, 스킬 묶음, 한국 기록 대조</span></summary>
+<p class="why">아래 표는 스킬 없는 표준 말을 대회 인기 편성에 넣어 잰 예전 방식이에요. 스킬이 없으면 어느 각질도 이기기 어려워서, 각질의 강약은 위 1번을 봐 주세요.</p>
+<div class="row"><button id="aAll">아래 표 모두 계산</button></div><p id="aSum" class="asum"></p>
+<div class="aqOld"><div class="left">
+<section class="card"><div class="cap"><b>1. 코스 모양</b><small>엔진 코스 자료 그대로입니다. 위 띠는 구간·코너·직선·경사·자리 다툼 구간, 아래는 높이(세로는 과장)입니다.</small></div>
+<div class="row"><label>스킬 발동 구간 겹쳐 보기<select id="aZone"></select></label></div>
+<canvas id="aCourse"></canvas><div id="aFacts" class="facts"></div>
+<table class="atab"><thead><tr><th>코너</th><th class="r">시작</th><th class="r">끝</th><th class="r">길이</th></tr></thead><tbody id="aCorners"></tbody></table></section>
+<section class="card"><div class="cap"><b>5-2. 스킬 묶음 (개수별)</b><small id="aBdNote">'5. 코스 스킬 순위'의 각질로, 스킬을 하나씩 더해 가며 개수별로 가장 좋은 묶음과 마신을 봅니다.</small></div>
+<div class="row"><label>최대<select id="aBdMax"><option value="10">10개</option><option value="15" selected>15개</option><option value="20">20개</option><option value="25">25개</option></select></label><button id="aGoBd">계산</button></div>
+<canvas id="aBdC" style="width:100%;height:180px"></canvas><div class="scrollx"><table class="atab"><thead><tr><th>#</th><th>더한 스킬</th><th class="r">더한 마신</th><th class="r">누적 마신</th><th class="r">발동</th></tr></thead><tbody id="aBd"></tbody></table>
+<table class="atab" style="margin-top:8px"><tbody id="aBdCnt"></tbody></table></div></section>
+<section class="card"><div class="cap"><b>6. 게이트 영향</b><small id="aGateNote">표준 말을 안쪽·가운데·바깥 게이트에 세워 봅니다. 상대는 대회 인기 편성입니다.</small></div><div class="row"><button id="aGoGate">계산</button></div>
+<table class="atab"><thead><tr><th>각질</th><th class="r">안쪽 1착</th><th class="r">가운데 1착</th><th class="r">바깥 1착</th><th class="r">안쪽 착순</th><th class="r">가운데 착순</th><th class="r">바깥 착순</th><th class="r">안쪽이 빠른 마신</th></tr></thead><tbody id="aGate"></tbody></table></section>
+</div><div class="left">
+<section class="card"><div class="cap"><b>2. 각질 강약</b><small id="aStyleNote">표준 말 5마리(각질만 다름)를 같은 판에 세운 결과와, 대회 인기 편성에 한 마리씩 넣은 결과입니다.</small></div><div class="row"><button id="aGoSt">계산</button></div>
+<table class="atab"><thead><tr><th>각질</th><th class="r">같은 판 1착</th><th class="r">착순</th><th class="r">평균 시간</th><th class="r">인기 편성 1착</th><th class="r">착순</th><th class="r">시간 차</th><th class="r">HP 바닥</th><th class="r">골 앞 50m</th><th class="r">바닥 위치</th><th></th></tr></thead><tbody id="aStyles"></tbody></table><p id="aRivNote" class="why"></p></section>
+<section class="card"><div class="cap"><b>7. 상대 구성별 각질 강약</b><small id="aMixNote">인기 편성의 대도주·도주 수를 0·1·2명으로 바꿔, 각질마다 표준 말을 넣어 봅니다.</small></div><div class="row"><button id="aGoMix">계산</button></div>
+<div class="scrollx"><table class="atab"><thead><tr><th>상대</th><th class="r">대도주</th><th class="r">도주</th><th class="r">선행</th><th class="r">선입</th><th class="r">추입</th><th>가장 강함 (평균 착순)</th></tr></thead><tbody id="aMix"></tbody></table></div></section>
+<section class="card"><div class="cap"><b>8. 거리별 이기고 지는 지도</b><small id="aMapNote">각질마다 거리별로 가장 빠른 각질보다 몇 마신 앞·뒤인지 봅니다.</small></div><div class="row"><button id="aGoMap">계산</button></div>
+<canvas id="aMapC" style="width:100%;height:220px"></canvas><div class="scrollx"><table class="atab"><thead id="aMapH"></thead><tbody id="aMapT"></tbody></table></div></section>
+<section class="card"><div class="cap"><b>9. 스퍼트</b><small id="aSpNote">각질·스태미나마다 종반 시작에서 바로 전력 스퍼트하는 비율과, 늦으면 어디서 시작하는지 봅니다.</small></div><div class="row"><button id="aGoSp">계산</button></div>
+<div class="scrollx"><table class="atab"><thead><tr><th>각질</th><th class="r">스태미나</th><th class="r">바로 전력</th><th class="r">늦게 시작</th><th class="r">늦을 때 시작 위치</th><th class="r">스퍼트 없음</th><th class="r">HP 바닥 <small>(골 앞 50m 포함)</small></th></tr></thead><tbody id="aSp"></tbody></table></div></section>
+<section class="card"><div class="cap"><b>10. 막힘·바깥 손해</b><small id="aBlNote">각질·게이트마다 앞이 막힌 시간, 코너에서 바깥으로 돈 거리, 안쪽 게이트보다 늦은 마신을 봅니다.</small></div><div class="row"><button id="aGoBl">계산</button></div>
+<div class="scrollx"><table class="atab sta"><thead><tr><th rowspan="2">각질</th><th colspan="3" class="r">막힌 시간 (판 비율)</th><th colspan="3" class="r">코너 레인</th><th colspan="2" class="r">안쪽보다 손해 (마신)</th></tr><tr><th class="r">안쪽</th><th class="r">가운데</th><th class="r">바깥</th><th class="r">안쪽</th><th class="r">가운데</th><th class="r">바깥</th><th class="r">가운데</th><th class="r">바깥</th></tr></thead><tbody id="aBl"></tbody></table></div></section>
+<section class="card"><div class="cap"><b>11. 마장·날씨별 차이</b><small id="aGwNote">마장(양호~불량)이 바뀌면 각질 강약과 시간이 어떻게 바뀌는지 봅니다.</small></div><div class="row"><button id="aGoGw">계산</button></div>
+<div class="scrollx"><table class="atab"><thead><tr><th>마장 · 날씨</th><th class="r">대도주</th><th class="r">도주</th><th class="r">선행</th><th class="r">선입</th><th class="r">추입</th><th>가장 강함</th></tr></thead><tbody id="aGw"></tbody></table></div></section>
+<section class="card"><div class="cap"><b>12. 한국 기록 대조</b><small id="aKrNote"></small></div>
+<div class="scrollx"><table class="atab sta"><thead id="aKrH"></thead><tbody id="aKr"></tbody></table><table class="atab" style="margin-top:8px"><tbody id="aKr2"></tbody></table></div></section>
+<section class="card"><div class="cap"><b>3. 스탯 우선순위</b><small id="aStatNote">각질마다 한 능력치만 +100 했을 때 빨라지는 마신(같은 시드 짝 비교, ±는 95% 오차).</small></div><div class="row"><button id="aGoStat">계산</button></div>
+<table class="atab"><thead><tr><th>각질</th><th class="r">스피드</th><th class="r">스태미나</th><th class="r">파워</th><th class="r">근성</th><th class="r">지능</th></tr></thead><tbody id="aStat"></tbody></table></section>
+<section class="card"><div class="cap"><b>3-2. 스탯 곡선</b><small id="aCvNote">한 능력치만 600~2000으로 바꿔 가며 어디서 효과가 꺾이는지(육성 목표치) 봅니다.</small></div><div class="row"><label>각질<select id="aCvSt"></select></label><button id="aGoCv">계산</button></div>
+<canvas id="aCvC" style="width:100%;height:200px"></canvas><div class="scrollx"><table class="atab"><thead id="aCvH"></thead><tbody id="aCv"></tbody></table></div></section>
+<section class="card"><div class="cap"><b>4. HP 바닥 비율</b><small id="aStaNote">각질마다 회복 스킬 0·1·2개로 스태미나를 바꿔 가며 HP 바닥 비율을 봅니다. 기준선 = HP 바닥 10% 이하가 되는 가장 낮은 스태미나.</small></div><div class="row"><button id="aGoSta">계산</button></div>
+<div class="scrollx"><table class="atab sta"><thead id="aStaH"></thead><tbody id="aStaT"></tbody></table></div></section>
+<section class="card"><div class="cap"><b>5. 코스 스킬 순위</b><small id="aSkNote"></small></div>
+<div class="row"><label>각질<select id="aSkSt"></select></label><button id="aGoSk">계산</button></div>
+<div class="row"><button id="aSkAdd" disabled>상위 10개를 더미 제작 '직접 넣을 스킬'에</button><button id="aSkMs">마신표에서 이 각질로</button><span id="aSkMsg" class="why"></span></div>
+<table class="atab"><thead><tr><th>#</th><th>스킬</th><th>종류</th><th class="r">마신</th><th class="r">발동</th><th class="r">판 수</th></tr></thead><tbody id="aSk"></tbody></table></section>
+</div></div></details></main>

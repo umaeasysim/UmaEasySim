@@ -1,0 +1,12 @@
+<main id="dz" hidden>
+<section class="card dz-hd"><div class="cap"><b>덱 짜기</b><small id="dzInfo"></small><span class="sp"></span><button id="dzBk" class="main" hidden></button></div>
+<div class="row"><label class="grow">대회<select id="dzEv"></select></label><label>경기장<select id="dzTr"></select></label><label>코스<select id="dzCo"></select></label><div id="dzSt" role="group" aria-label="각질"></div></div>
+<div class="tools" id="dzMs"><button id="dzGo">이 각질의 마신 재기</button><button id="dzStop" hidden>멈추기</button><small id="dzMsg" class="why" role="status"></small></div></section>
+<div class="dz-1"><section class="card dz-fd" aria-label="스킬 찾기"><div class="cap"><b>스킬 찾기</b><small id="dzFn"></small></div><input id="dzQ" type="search" placeholder="스킬 이름 (초성 가능)" aria-label="스킬 이름" autocomplete="off"><div class="dz-sg" id="dzF1" role="group" aria-label="등급"></div><div class="dz-sg" id="dzF2" role="group" aria-label="효과"></div><div id="dzFl"></div></section>
+<section class="card" aria-label="목표 스킬"><div class="cap"><b>목표 스킬 <span id="dzGn"></span></b><small>누르면 얻는 곳이 나와요.</small><span class="sp"></span><button id="dzGs" hidden>마신 큰 스킬로 담기</button><button id="dzGc">비우기</button></div><div id="dzGb"></div>
+<p class="why dz-lg"><span style="--c:#2b74c9">속도</span><span style="--c:#c2410c">가속</span><span style="--c:#1f8a5b">회복</span> 진한 막대는 켜지는 자리와 지속 거리, 옅은 막대는 켜질 수 있는 구간, 빗금은 그 안에서 무작위예요. A↓는 금색 대신 아래 단계만 얻는다는 뜻이에요.</p></section></div>
+<div class="dz-2"><div><section class="card" aria-label="덱 비교"><div class="cap"><b>두 덱 비교</b><small>칸을 누르고 오른쪽에서 카드를 고르세요.</small></div><div id="dzDk"></div><table id="dzCm"></table><div id="dzDf"></div></section>
+<section class="card" aria-label="조합 비교"><div class="cap"><b id="dzCh"></b></div><div id="dzCb"></div></section></div>
+<section class="card dz-pk" id="dzPk" aria-label="넣을 카드"><div class="cap"><b id="dzPt"></b></div><p id="dzPn" class="why"></p><input id="dzPq" type="search" aria-label="카드 이름" autocomplete="off"><div class="dz-sg" id="dzPf" role="group" aria-label="종류"></div><div class="tools"><label class="opt" title="카드 한 장이 금색을 여러 개 줄 수 있는지 확인하지 못해서, 처음에는 하나만 셉니다."><input type="checkbox" id="dzOn"> 금색은 카드마다 하나만</label><button id="dzNo" hidden></button></div><div id="dzPl"></div></section></div>
+<p class="why">마신은 스킬 하나를 더했을 때 빨라지는 거리예요. 합은 하나씩 잰 값을 더한 참고값이고, 겹치면 실제 이득은 더 작아요. 카드로 얻을 수 있다는 뜻이지 육성에서 힌트가 꼭 나온다는 뜻은 아니에요.</p>
+</main>

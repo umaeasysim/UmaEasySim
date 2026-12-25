@@ -1,0 +1,13 @@
+# 이 저장소에는 코드만 둔다. 아래는 각자 준비하거나 빌드로 생기는 것
+/sim_data.json
+/race_simulator.html
+/capture_ocr.js
+/dist_web/
+/web/capture/assets/
+/web/screens/**/*_data.js
+/web/screens/deck/wm.js
+/characters/*
+!/characters/characters.js
+/fonts/
+__pycache__/
+*.log

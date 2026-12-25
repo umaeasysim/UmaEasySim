@@ -1,0 +1,22 @@
+// 공통 화면 부품: 알림, 검색 상자, 컨디션·랭크·적성 칸
+const say=(s,c='',u=false)=>{$('msg').textContent=s;$('msg').className=c;if(u){const b=el('button',{id:'undo',textContent:'되돌리기'});b.onclick=()=>{L=JSON.parse(undo);cur=0;changed();say('되돌렸습니다.')};$('msg').append(b)}};
+const fail=e=>{$('err').hidden=false;$('err').textContent='계산하지 못했습니다: '+e};
+const noBadge=i=>{const b=el('span',{className:'no',textContent:i+1});b.style.background=COL[i][0];b.style.color=COL[i][1];return b};
+const norm=s=>String(s).toLowerCase().replace(/[\s・·.,!?☆★\[\]'’~～-]/g,'');
+function search(ph,find,choose){const box=el('div',{className:'srch'}),q=el('input',{type:'search',placeholder:ph,ariaLabel:ph}),ul=el('ul',{className:'pick',hidden:true});let k=0,items=[];const open=()=>{items=find(norm(q.value)).slice(0,60);k=0;ul.hidden=!items.length;ul.replaceChildren(...items.map((it,i)=>{const li=el('li',{className:i?'':'on'},...(it.img?[el('img',{src:it.img,alt:''})]:[]),el('span',{textContent:it.name}),el('small',{textContent:it.sub||''}));li.title=it.tip||'';li.onmousedown=e=>{e.preventDefault();pickIt(i)};return li}))};
+ const pickIt=i=>{const it=items[i];if(it){q.value='';ul.hidden=true;choose(it.id)}};q.oninput=open;q.onfocus=open;q.onblur=()=>ul.hidden=true;q.onkeydown=e=>{if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();k=clamp(k+(e.key=='ArrowDown'?1:-1),0,items.length-1);[...ul.children].forEach((l,i)=>l.className=i==k?'on':'');ul.children[k]?.scrollIntoView({block:'nearest'})}if(e.key=='Enter'){e.preventDefault();pickIt(k)}if(e.key=='Escape')ul.hidden=true};box.append(q,ul);return box}
+// 컨디션 표시: 게임처럼 색과 화살표 방향으로 나눈 배지 (직접 그린 그림). 누르면 바꿀 수 있다
+const MOODC=['','#8a5fd0','#3f8fdc','#e0a400','#f07f2b','#ee4f8b'],MOODA=[0,180,135,90,45,0];
+function moodIcon(m){const d=el('span',{className:'mi',title:'컨디션 '+MOOD[m]});d.style.background=MOODC[m];d.innerHTML=`<svg viewBox="0 0 16 16" aria-hidden="true"><path transform="rotate(${MOODA[m]} 8 8)" d="M8 2 13.5 8H10.3V14H5.7V8H2.5Z" fill="#fff"/></svg>`;return d}
+function moodBox(m,set){const s=el('select',{ariaLabel:'컨디션'});opts(s,[5,4,3,2,1].map(i=>[i,MOOD[i]]));s.value=m;s.onchange=()=>set(+s.value);const d=el('span',{className:'mood'},moodIcon(m),el('b',{textContent:MOOD[m]}),s);d.style.setProperty('--mc',MOODC[m]);return d}
+// 스탯 랭크: 1200 미만은 G~SS+, 그 위는 10마다 한 단계 (1200=UG, 1210=UG1 …)
+const STEP=[1,50,100,150,200,250,300,350,400,500,600,700,800,900,1000,1050,1100,1150],statNo=v=>v>=1200?18+Math.floor((v-1200)/10):Math.max(0,STEP.filter(s=>v>=s).length-1);
+function rankName(n){if(n<18)return'G G+ F F+ E E+ D D+ C C+ B B+ A A+ S S+ SS SS+'.split(' ')[n];const l=n<98,k=l?10:25,a=Math.floor((n-(l?18:98))/k),b=(n-(l?18:98))%k;return(l?'U':'L')+'GFEDCBAS'[Math.min(a,7)]+(b||'')}
+const statImg=v=>{const n=statNo(v);return el('img',{className:'sr',src:D.sr[Math.min(n,D.sr.length-1)],alt:rankName(n),title:`${v} = ${rankName(n)}`})};
+// 능력치 칸: 이름, 랭크 그림, 숫자. 숫자를 치는 동안에도 랭크가 바로 바뀐다
+function statBox(n,x,title){let g=statImg(+x.value||1);x.addEventListener('input',()=>{const h=statImg(Math.max(1,+x.value||1));g.replaceWith(h);g=h});return el('label',{title:title||''},n,el('span',{className:'sb'},g,x))}
+// 적성 칸: 게임 상세 화면처럼 경기장·거리·각질 세 줄. 이 레이스에 쓰이는 칸은 테두리로 알린다
+function aptGrid(a,st,card,set){const c=COURSE[L.course.id],d=c[2],use=[c[3]-1,d<1401?2:d<1801?3:d<2401?4:5,st==5?6:5+st],base=CARD[card]?.[3],ch=base&&base!=a,box=el('div',{className:'ag'},...[['경기장',0,2],['거리',2,6],['각질',6,10]].map(([n,f,t])=>el('div',{},el('b',{textContent:n}),...Array.from({length:t-f},(_,k)=>{const i=f+k,s=el('select',{ariaLabel:APT[i]+' 적성'});opts(s,[...'SABCDEFG'].map(x=>[x,x]));s.value=a[i];s.onchange=()=>set(a.slice(0,i)+s.value+a.slice(i+1));return el('label',{className:(use.includes(i)?'use ':'')+(base&&base[i]!=a[i]?'mod':''),title:`${APT[i]} 적성 ${a[i]}`+(base&&base[i]!=a[i]?` (원래 ${base[i]})`:'')+(use.includes(i)?', 이 레이스에 쓰입니다':'')+'. 누르면 바꿀 수 있습니다.'},el('span',{textContent:APT[i]}),el('img',{src:D.gr[a[i]],alt:a[i]}),s)}))));
+ if(ch){const b=el('button',{textContent:'원래 적성으로'});b.onclick=()=>set(base);box.append(b)}return box}
+// 그림은 한 번만 주소로 바꿔 돌려 쓴다 (data: 주소를 줄마다 넣으면 화면을 그릴 때마다 수 MB 가 된다)
+const imgMap=new Map,imgUrl=(o,k)=>{const v=o?.[k];if(!v)return'';if(!v.startsWith('data:'))return v;let u=imgMap.get(v);if(!u){const[h,b]=v.split(',');u=URL.createObjectURL(new Blob([b64(b)],{type:h.slice(5).split(';')[0]}));imgMap.set(v,u)}return u};

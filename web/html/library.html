@@ -1,0 +1,9 @@
+<main id="lb" hidden><div class="left">
+<section class="card"><div class="cap"><b>스킬 도감</b><small>이름은 한국어·일본어·영어·초성으로 찾을 수 있습니다. 스킬을 누르면 오른쪽에 자세히 나옵니다.</small><span class="sp"></span><span id="lbCnt" class="why"></span></div>
+<div class="row"><input id="lbQ" placeholder="스킬 이름 (예: 코너 달인, コーナー, ㅋㄴㄷㅇ)" style="flex:1;min-width:220px"><input id="lbChar" placeholder="가진 캐릭터·서포트 이름" style="width:190px">
+<select id="lbRar"><option value="">종류: 전부</option><option value="1">일반</option><option value="2">금색</option><option value="5">고유기</option><option value="9">계승 고유</option><option value="6">진화</option></select>
+<label class="opt"><input type="checkbox" id="lbFut"> 한국 미출시도</label><label class="opt"><input type="checkbox" id="lbCourse"> 이 코스·각질에서 쓸 수 있는 것만</label><label class="opt"><input type="checkbox" id="lbPlan"> 계획 스킬만</label><button id="lbReset">초기화</button></div>
+<div id="lbTags" class="lbtags"></div>
+<div class="lbwrap"><table class="atab" id="lbTab"><thead><tr><th>스킬</th><th>종류</th><th>구간</th><th>효과</th><th class="r">Pt</th><th class="r">이 코스 마신</th><th>계획</th></tr></thead><tbody id="lbBody"></tbody></table></div></section>
+</div><div class="right"><section class="card" id="lbOne"><div class="why">스킬을 고르면 여기에 나옵니다.</div></section>
+<section class="card"><div class="cap"><b>계획 스킬을 주는 카드</b><small>계획에 고른 스킬을 많이 주는 서포트·캐릭터 (파이썬 '교집합')</small></div><div id="lbCov" class="why"></div></section></div></main>

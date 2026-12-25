@@ -1,0 +1,87 @@
+/* ━━ 전체 모양 (theme.css). CSS 목록의 맨 끝에 둔다. 색은 아래 변수만 바꾸면 모든 탭이 같이 바뀐다 ━━ */
+:root{--bg:#f5f4ed;--card:#fff;--line:#e3ddcd;--ink:#3b2c1f;--sub:#716453;--acc:#3f861b;--accbg:#edf6e2;--accink:#2f6a12;--bar:linear-gradient(#4a9520,#3b7f18);--band:#f1f7e8;--bandline:#d5e6c0;--soft:#faf8f2;--rad:10px;--sh:0 1px 2px #5a43200f,0 2px 8px #5a43200a}
+body{background:var(--bg)}
+input[type=checkbox],input[type=radio]{accent-color:var(--acc);width:16px;height:16px;margin:0;flex:none}
+/* 위쪽 막대와 탭 */
+body>header{position:sticky;top:0;z-index:30;gap:6px 16px;padding:0 18px;min-height:50px;margin-bottom:12px;background:var(--bar);color:#fff;box-shadow:0 1px 6px #2b4a1433}
+body>header h1{font-size:16px;white-space:nowrap;letter-spacing:-.02em}body>header span{color:inherit}
+body>header nav{align-self:stretch;gap:2px;align-items:center}body>header nav button{border:0;background:none;color:#fff;white-space:nowrap;padding:7px 12px;border-radius:99px;font-weight:600}
+body>header nav button:hover{background:#ffffff26}body>header nav button.on{background:#fff;color:var(--accink)}
+body>header .opt{font-size:13px}body>header select{padding-top:3px;padding-bottom:3px;font-size:13px}body>header>button{border:1px solid #ffffff80;background:none;color:#fff;padding:3px 12px;font-size:13px;white-space:nowrap}body>header>button:hover{background:#ffffff26;border-color:#fff}
+body>header :focus-visible{outline-color:#fff!important}body>header input[type=checkbox]{accent-color:#fff}
+/* 단추, 고르는 칸, 입력 칸 */
+button,select,input,textarea{border-color:#d9d1bd}
+button{border-radius:8px;transition:background .12s,border-color .12s}button:hover{background:var(--accbg)}
+button.on{color:var(--accink)}button.main{background:var(--acc)}button.main:hover:enabled{background:#357316}
+select{appearance:none;padding-right:26px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23716453' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 9px center}
+select:hover,input:hover{border-color:#b9c99f}#lineup .tmSel{padding-right:18px;background-position:right 5px center}
+input[type=number]{appearance:textfield}input[type=number]::-webkit-inner-spin-button{display:none}
+/* 카드: 제목 줄에 옅은 띠 */
+.card{border-radius:var(--rad);padding:12px 14px;box-shadow:var(--sh)}
+.card>.cap{align-items:center;margin:-12px -14px 12px;padding:8px 14px;background:var(--band);border-bottom:1px solid var(--bandline);border-radius:9px 9px 0 0}.card>.cap b{font-size:15px;color:var(--accink)}
+.card>.cap.capMain{justify-content:center;background:var(--bar);border-color:#3b7f18}.card>.cap.capMain b{color:#fff}
+.row label{font-size:12.5px;gap:3px}.warn{color:#875200}
+table th{color:var(--sub)}td{border-top-color:#eee8da}tbody tr:hover{background:var(--soft)}
+dialog{border-radius:14px;box-shadow:0 18px 50px #3b2c1f40}dialog::backdrop{background:#2b200f66}
+footer{padding-top:4px}
+/* 묶음 메뉴: 덜 쓰는 단추를 접는다 */
+.tmenu{position:relative}.tmenu>summary{list-style:none;cursor:pointer;border:1px solid #d9d1bd;border-radius:8px;background:#fff;padding:5px 11px;user-select:none;white-space:nowrap}.tmenu>summary::-webkit-details-marker{display:none}.tmenu>summary::after{content:"";display:inline-block;width:6px;height:6px;margin:0 1px 3px 8px;border:solid var(--sub);border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
+.tmenu>summary:hover,.tmenu[open]>summary{border-color:var(--acc);background:var(--accbg)}.tmenu>summary:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.tmenu>div{position:absolute;z-index:20;top:calc(100% + 4px);left:0;display:grid;min-width:190px;padding:5px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 28px #3b2c1f2e}.tmenu>div button{border:0;text-align:left;padding:7px 10px;white-space:nowrap}
+/* 계획 줄, 레이스 줄 */
+.planbar{margin-bottom:12px;padding:8px 14px;background:#fff;box-shadow:var(--sh)}.planbar>b{color:var(--accink)}.planbar .why{display:inline}
+.raceBar:not(:has(#stw:not([hidden]))){display:none}.raceBar #info{flex:1;color:var(--sub);min-width:0}.raceBar #stw{color:var(--sub)}
+/* 출주 설정 */
+#offSetup:not([hidden]),#offDeck:not([hidden]),#offRace:not([hidden]),#teamNote:not([hidden]){margin:6px 0 0;padding:7px 12px;border-radius:8px;background:#fdf5e2;color:#7a4b00;font-size:13px;line-height:1.5}
+#lineup{margin-top:10px}#lineup .fc,#lineup .no{vertical-align:middle}#lineup td:first-child{white-space:nowrap}#lineup .x{border-color:transparent;background:none;color:var(--sub);font-size:13px}#lineup tr:hover .x,#lineup .sel .x,#lineup .x:focus-visible{border-color:#d9d1bd;background:#fff;color:var(--ink)}
+#lineup .sel td:first-child{box-shadow:inset 3px 0 var(--acc)}td.st{font-size:14.5px;font-weight:600}th.al i{background:#f0ece0}
+.top img,#lineup .fc,#cpRes .chead>img{background:#f3efe4}.top b{font-size:17px}.top img{width:76px;height:76px;border-radius:50%;border:3px solid #edc353}
+#ed h3{font-size:14px;color:var(--accink)}
+/* 능력치: 앱의 상세 창처럼 초록 이름 줄 아래 큰 숫자 */
+#ed .stats{grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border:1px solid var(--acc);border-radius:9px;overflow:hidden}
+#ed .stats label{gap:0;background:var(--acc);color:#fff;font-size:12.5px;font-weight:600;line-height:24px;text-align:center}
+#ed .sb{border:0;border-radius:0;justify-content:center;padding:3px 4px;gap:3px;background:#fff}#ed .sb input{font-size:18px;font-weight:700;text-align:left;width:52px;padding:4px 0}#ed .sb .sr{width:32px;height:32px}
+.ag b{background:none;text-align:left;font-size:13px;color:var(--ink)}.ag label{border-radius:8px;padding:2px 5px 2px 10px;font-size:13px}.ag label.use{background:var(--accbg)}.ag label:hover{background:var(--soft)}
+#sk{gap:5px}#sk div{padding:4px 7px;border-radius:8px}
+/* 스킬 도감 */
+#lb .right{display:grid;gap:12px;align-content:start}#lb .row{align-items:center}#lb .row .opt{display:inline-flex;grid-auto-flow:column;font-size:13px;color:var(--ink)}#lb .row .opt>*{font-size:inherit}
+.lbtags{margin:10px 0;gap:6px 14px}.lbtags button{border-radius:99px;padding:2px 11px}.lbtags b{font-size:12px}#lbTab td{height:38px}
+/* 코스·각질 분석 */
+.aqHead{padding:14px 18px}.aq h3{color:var(--accink);font-weight:600}.asum,.facts span,.ost span,.onow span{background:var(--soft)}
+.aqWin i{background:#efeadd}.aqWin i u,.aqBars i u{background:#b9b09b}
+/* 마신표, 캐릭터 랭킹: 다른 탭과 같은 색과 단추 */
+#ms{--m-sub:var(--sub);--m-line:var(--line);--m-ink:var(--ink);--m-bar:var(--acc);--m-tag:#f5f2e8;--m-jp:#ffdcb8;border-radius:var(--rad);box-shadow:var(--sh);font-size:15px}
+#rk{--k-sub:var(--sub);--k-line:var(--line);--k-ink:var(--ink);--k-bar:var(--acc);--k-tag:#f5f2e8;--k-jp:#ffe6c9;border-radius:var(--rad);box-shadow:var(--sh)}
+#ms .mhd,#rk .k-hd{background:var(--band);color:var(--ink);border-bottom:1px solid var(--bandline)}#ms .mhd{padding-top:14px}#ms .mhd h2,#rk .k-top h2{font-size:20px;color:var(--accink)}
+#ms .mhd p{font-size:13.5px}#ms .mrun button,#rk .k-run button{background:var(--acc);color:#fff;border-radius:8px;padding:0 20px;min-height:38px}#ms .mrun button:hover:enabled,#rk .k-run button:hover:enabled{background:#357316}
+#ms .mcs label{color:var(--sub);font-size:12.5px}#rk .k-cs label{color:var(--sub);font-size:12.5px}
+#ms .mcs select,#rk .k-cs select,#rkN{border:1px solid #d9d1bd;border-radius:8px;font-size:14px;min-height:34px;padding:0 26px 0 10px;background-color:#fff}#rkN{padding:0 6px}
+#ms .mcs select,#rk .k-cs select,#rkDk select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23716453' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1 4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center}#rkDk select{padding-right:26px}
+#ms .mcn{min-height:30px}#ms .mcn b{border-color:var(--bandline);background:#fff}#ms .mcn button,#rk #rkBack{border-color:#d9d1bd;background:#fff}#mBar,#rkBar{background:#dfe8d2!important}#mBar i,#rkBar i{background:var(--acc)!important}
+#ms button:not(.r,.mSlotCell){min-height:34px}#mFind,#mRn{min-height:34px}
+#ms #mSts button,#rk #rkNav button{color:var(--sub);border:1px solid transparent;border-bottom:0;font-weight:600;min-height:36px;margin-bottom:-1px}#ms #mSts button[aria-pressed=true],#rk #rkNav button[aria-pressed=true]{background:#fff;color:var(--accink);border-color:var(--bandline)}
+#ms .opt2 button[aria-pressed=true],#rk .k-ctl button[aria-pressed=true]{background:var(--accbg);border-color:var(--acc);color:var(--accink);font-weight:700}
+#ms .opt2{font-size:14px}#mTb{border-bottom:1px solid var(--line)}#ms #mTb button{border-radius:0;border-bottom:3px solid transparent;margin-bottom:-1px;color:var(--sub);min-height:40px}#ms #mTb button[aria-pressed=true]{background:none;color:var(--accink);border-bottom-color:var(--acc)}
+#ms .mbd h2{border-bottom:2px solid var(--acc);font-size:18px}
+#mD{background:#fff;color:var(--ink);border-top:2px solid var(--acc);box-shadow:0 -6px 18px #3b2c1f1a}#ms #mD button{border-color:#d9d1bd}
+#rk .k-tr{border-top-color:var(--line)}#rkDt,#mPop,#mDlg{border:1px solid var(--line);box-shadow:var(--sh)}#rk .k-fz{border-radius:10px;padding:12px 14px}#rk details{border-top-color:var(--line)}#rk :is(.k-ctl,.k-sg) button{border-color:#d9d1bd;border-radius:8px}
+#rkCo{padding-top:6px}
+#mCo polygon{fill:#cfe0b4}#mCo text{fill:var(--ink)}#mCo rect[fill="#ffffff30"]{fill:#c5dba4}#mCo rect[fill="#ffffff18"]{fill:#dcebc6}#mCo rect[fill="#fff"]{fill:var(--acc)}#mCo rect[fill="#c2410c"]{fill:#f3b48f}
+#plgC:has(>#plgB[hidden])>.cap{margin-bottom:-12px;border-bottom:0;border-radius:9px}.opt{gap:7px!important}
+#lb .row #lbQ{min-width:170px!important}#lb .row #lbChar{width:170px!important}#lbTab small,.atab td small{font-size:12px}
+#mTb{top:50px}#rkDt{top:62px;max-height:calc(100vh - 74px)}
+
+#lineup :is(td.st,td.al,td.ms) span{vertical-align:middle}#lineup td.al img{display:block}#res{margin-top:8px}
+/* 프리셋 줄, 덱 짜기 */
+#lxBar{margin-bottom:12px;padding:8px 14px;background:#fff;border-radius:var(--rad);box-shadow:var(--sh)}#lxBar>b{color:var(--accink)}#lxT{background:#3b2c1f}
+#dz .card>.cap{margin-bottom:12px}#dz button[aria-pressed=true]{color:var(--accink)}.dz-gr{border-top-color:#eee8da}.dz-gr.on,.dz-gr:hover{background:var(--soft)}#dzFl>button,#dzPl>div{border-bottom-color:#eee8da}.dz-cb{border-top-color:#eee8da}.dz-cb em{color:var(--accink)}#dz .dz-pk{top:62px}
+@media(max-width:1350px){body>header{flex-wrap:wrap;gap:6px 16px;padding-block:6px}body>header nav{order:9;flex:1 0 100%;overflow-x:auto}body>header .sp{flex:1}#dz .dz-pk{top:100px}#mTb{top:88px}#rkDt{top:100px;max-height:calc(100vh - 112px)}}
+@media(max-width:830px){body>header{position:static}}
+#capt .gc select{padding:4px 26px 4px 9px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23716453' stroke-width='1.6'%3E%3Cpath d='m1 1 4 4 4-4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center}
+/* 좁은 화면: 칸이 화면보다 넓어지지 않게 하고, 넓은 표는 표만 옆으로 민다 */
+@media(max-width:1434px){#setup>div{grid-template-columns:minmax(0,1fr);min-width:0}}
+@media(max-width:1040px){#lineup,#res{display:block;overflow-x:auto}#res[hidden]{display:none}}
+@media(max-width:1050px){main>.left,main>.right,#lb{grid-template-columns:minmax(0,1fr)}main>div{min-width:0}.lbwrap{overflow:auto}}
+@media(max-width:600px){#setup .cap,#lb .cap,#race .cap{flex-wrap:wrap}#setup,#lb,#race{padding-inline:8px}#setup .row select{max-width:100%}.lbtags span{flex-wrap:wrap}#race .card:has(#rank){overflow-x:auto}#ed img{max-width:100%}}
+#dlg pre{max-height:40vh;overflow:auto}#dlg summary{cursor:pointer}
+@media(max-width:480px){#ed .ag>div{grid-template-columns:42px repeat(4,minmax(0,1fr));gap:3px}#ed .ag label{padding-left:4px;gap:0;font-size:11px}#ed .ag img{width:18px;height:18px}#ed .stats .sr{width:20px;height:20px}#ed .stats input{font-size:13px;padding-inline:0 2px}}

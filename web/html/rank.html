@@ -1,0 +1,12 @@
+<main id="rk" hidden>
+<div class="k-hd"><div class="k-top"><div><h2>캐릭터 랭킹</h2><p id="rkInfo"></p></div><div class="k-run"><button id="rkGo">계산 시작</button><button id="rkStop" hidden>멈추기</button></div></div>
+<div class="k-cs" role="group" aria-label="캐릭터 랭킹 코스와 조건"><label>대회<select id="rkEv"></select></label><label id="rkNw">출주 마릿수<input id="rkN" type="number" inputmode="numeric" min="2" max="18"></label><label>경기장<select id="rkT"></select></label><label>마장·거리<select id="rkC"></select></label><label>계절<select id="rkS"></select></label><label>날씨<select id="rkW"></select></label><label>마장 상태<select id="rkG"></select></label><label>시간대<select id="rkH"></select></label><button id="rkBack" hidden>계획 코스로 돌아가기</button></div>
+<div class="k-pr"><div id="rkBar" hidden><i></i></div><span id="rkMsg" aria-live="polite"></span></div>
+<nav id="rkNav" aria-label="각질"></nav></div>
+<div class="k-bd"><section id="rkCo" aria-label="코스 그림"></section><div id="rkLu" class="k-fz"></div>
+<div id="rkDk" class="k-fz"></div>
+<div class="k-ctl"><span>비교할 스킬</span><button data-k="A">전체</button><button data-k="o">보유 스킬</button><button data-k="e">이벤트 스킬</button><button data-k="c">공통 스킬</button><input id="rkQ" type="search" placeholder="캐릭터 이름 (초성 가능)" aria-label="캐릭터 이름"></div><p class="k-why" id="rkFd"></p>
+<p id="rkNo" class="k-no" hidden></p>
+<div id="rkRes" hidden><h2 id="rkHl"></h2><p class="k-why" id="rkSb"></p><div class="k-st" id="rkSt"></div><div class="k-wrap"><section id="rkBd"></section><aside id="rkDt"></aside></div></div>
+<details class="k-help"><summary>어떻게 계산하나요?</summary><p>1착률은 예선을 거쳐 각질마다 16명씩 고른 캐릭터끼리 본선에서 겨룬 결과예요. 등급은 에이스끼리 실력이 같을 때의 1착률을 평균으로 보고 나눴어요. 같은 캐릭터라도 각질이 다르면 따로 셌어요. 에이스는 같은 각질이면 스탯이 모두 같고, 고유기 Lv5, 컨디션 보통이고 적성은 카드 그대로예요. 각질 적성이 B 이상인 각질만 넣었어요.</p><p>고유기는 어떤 기준을 골라도 늘 달아요. 보유 스킬은 처음부터 가진 스킬과 각성 스킬, 그 진화예요. 진화가 갈라지면 둘 다 달려 보고 좋은 쪽을 써요. 이벤트 스킬은 그 캐릭터의 육성 이벤트로 얻는 스킬을 모두 얻었다고 봤어요. 금색 스킬은 고른 스킬 안에 실제로 있을 때만 달았고, ○는 ◎로 올렸어요.</p><p>공통 스킬은 같은 각질의 말이 똑같이 다는 스킬 한 벌과 계승기 2개예요. 덱을 넣으면 그 카드 6장의 힌트와 이벤트 스킬을 달고, 덱이 없으면 범용 스킬만 달아요. 육성 시나리오에서 진화하는 금색은 진화한 것으로 달아요. 계승기는 이 코스에서 가장 효과가 큰 것을 골랐어요. 이 코스에서 발동할 수 없는 스킬은 목록에 나오지 않아요. 보유·이벤트 스킬이 공통 스킬과 같은 계열이면 등급이 높은 쪽 하나만 달고, 빈자리를 다른 스킬로 채우지 않았어요. 부모와 같은 캐릭터는 그 계승기 대신 다음 계승기를 달았어요.</p><p>스킬의 순위·위치·거리 조건은 실제 레이스처럼 맞아야만 발동해요. 가까운 순위는 오차 안이라 비슷하다고 봐 주세요. 성장률과 보유 스킬의 SP 차이는 넣지 않았어요.</p></details></div>
+</main>

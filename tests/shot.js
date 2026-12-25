@@ -1,0 +1,10 @@
+// 사용: PAGE=race_simulator.html (또는 http://…) node tests/shot.js 출력폴더 임시프로필 "이름|해시" ...
+const {spawn}=require('child_process'),fs=require('fs'),[out,prof,...L]=process.argv.slice(2),z=ms=>new Promise(r=>setTimeout(r,ms));
+const P=process.env.PAGE||'race_simulator.html',file=/^https?:/.test(P)?P:'file:///'+require('path').resolve(__dirname,'..',P).replace(/\\/g,'/');
+(async()=>{const p=spawn('C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',['--headless=new','--remote-debugging-port=9378','--user-data-dir='+prof,'--window-size=1500,1010','--force-device-scale-factor=1','about:blank'],{stdio:'ignore'});
+let t;for(let i=0;i<40&&!t;i++){await z(400);try{t=(await (await fetch('http://127.0.0.1:9378/json')).json()).find(x=>x.type=='page')}catch{}}
+const s=new WebSocket(t.webSocketDebuggerUrl);await new Promise(r=>s.onopen=r);let id=0;const w={};s.onmessage=m=>{const j=JSON.parse(m.data);if(j.id)w[j.id]?.(j.result);else if(j.method=='Runtime.exceptionThrown')console.log('EXC',j.params.exceptionDetails.exception?.description)};
+const c=(method,params={})=>new Promise(r=>{w[++id]=r;s.send(JSON.stringify({id,method,params}))}),ev=async x=>(await c('Runtime.evaluate',{expression:x,awaitPromise:true})).result?.value;await c('Runtime.enable');await c('Page.enable');
+for(const q of L){let[n,h,js,wait]=q.split('|');if(js?.[0]=='@')js=fs.readFileSync(js.slice(1),'utf8');await c('Page.navigate',{url:'about:blank'});await c('Page.navigate',{url:file+'#'+h});for(let i=0;i<50&&!await ev('window.ready');i++)await z(200);if(js)console.log(n,'js',await ev(js));await z(+(wait||300));
+const r=await c('Page.captureScreenshot',{format:'png',captureBeyondViewport:true});fs.writeFileSync(out+'/'+n+'.png',Buffer.from(r.data,'base64'));console.log(n,await ev("$('clock').textContent+' | '+$('info').textContent+' | err:'+$('err').textContent+' | '+[...$('rank').rows].map(r=>r.innerText.replace(/\\s+/g,' ')).slice(0,3).join(' / ')"))}
+s.send(JSON.stringify({id:9999,method:'Browser.close'}));await z(1000);process.exit()})();

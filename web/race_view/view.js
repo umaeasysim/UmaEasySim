@@ -1,0 +1,20 @@
+// 레이스 보기: 한 판 준비, 재생, 단추
+function raceTitle(s){return`${courseName(COURSE[race.course])} · ${N}명 · ${SEA[race.season]} · ${WEA[R.weather]} · ${GRO[R.condition]} · 레이스 번호 ${s}`}
+async function prepare(){const p=problem();if(p){say(p,'bad');return false}race=raceOf();H=race.horses;N=H.length;await ensure(race.course);X.race(...put(enc(race)));const ev=EV[race.course].courseParams;
+ corners=ev.filter(e=>e._paramType==0).map(e=>({n:e._values[0],a:e._distance,b:e._distance+e._values[1]}));slopes=ev.filter(e=>e._paramType==11).map(e=>({up:e._values[0]>0,a:e._distance,b:e._distance+e._values[1]}));return true}
+async function show(s,at0,still){try{if(!await prepare())return setView('setup');const same=rows.length==N;if(!same||sel>=N)sel=-1;buildRows();H.forEach(h=>loadFace(h.card));buildStyles();setView('race');offNote('offRace',L.runners);run(s);go(at0||0);playing=!still;draw(0)}catch(e){fail(e)}}
+function draw(dt){if(!R||R.d.length!=H.length||R.results.length!=H.length)return;/* 경주를 바꾸는 중(새 말 목록, 이전 기록)이면 그리지 않는다 */
+ const o=state();renderer.map(o);renderer.elev?.(o);renderer.zoom(o,dt);renderer.timeline();drawRank(o);drawDetail(o);drawLog();$('clock').textContent=`${fmt(t)} / ${fmt(R.end)}`;$('play').textContent=playing?'일시정지':t>=R.end?'처음부터':'재생'}
+function loop(n){const dt=Math.min(.1,(n-last)/1000);last=n;if(playing&&view0=='race'){t=Math.min(R.end,t+dt*speed);if(t>=R.end)playing=false;draw(dt)}requestAnimationFrame(loop)}
+const go=x=>{t=clamp(x,0,R.end);cam=null;draw(0)},toggle=()=>{if(t>=R.end){t=0;cam=null}playing=!playing;draw(0)};
+$('play').onclick=toggle;for(const s of[.5,1,2,4]){const b=document.createElement('button');b.textContent='×'+s;b.className=s==1?'on':'';b.style.marginRight='4px';b.onclick=()=>{speed=s;[...$('speeds').children].forEach(q=>q.className=q==b?'on':'')};$('speeds').append(b)}
+function buildStyles(){const L=[['num','번호'],['face','얼굴']];if(H.some((_,i)=>art(i)))L.push(['art','캐릭터 그림']);if(!L.some(x=>x[0]==style))style='num';$('styles').replaceChildren(...L.map(([k,n])=>{const b=document.createElement('button');b.textContent=n;b.className=k==style?'on':'';b.style.marginRight='4px';b.onclick=()=>setStyle(k);return b}))}
+function setStyle(k){style=k;store.setRaw('style',k);buildStyles();draw(0)}
+// characters 폴더: 그림을 넣고 characters.js 에 적으면 '캐릭터 그림' 이 생긴다
+async function loadArt(){await new Promise(r=>{const s=document.createElement('script');s.src='characters/characters.js';s.onload=s.onerror=r;document.head.append(s)});await Promise.all(Object.entries(window.CHARACTERS||{}).map(([id,a])=>new Promise(r=>{const m=new Image;m.onload=()=>{ART[id]={...a,img:m};r()};m.onerror=()=>{console.warn('그림을 열 수 없음',a.image);r()};m.src='characters/'+a.image})))}
+for(const[n,f]of[['출발',()=>0],['중반',()=>timeAt(R.length/6)],['종반 (스퍼트)',()=>Math.max(0,timeAt(R.length*2/3)-.5)],['최종 직선',()=>timeAt(corners.at(-1)?.b??R.length*2/3)],['골 직전',()=>timeAt(R.length-60)]]){const b=document.createElement('button');b.textContent=n;b.style.marginRight='4px';b.onclick=()=>go(f());$('jumps').append(b)}
+$('detailBtn').onclick=()=>setDetail(!detailOn);
+$('again').onclick=()=>show(1+Math.floor(Math.random()*1e6));$('about').onclick=()=>$('dlg').showModal();
+$('tl').onpointerdown=e=>{const f=q=>{const r=$('tl').getBoundingClientRect();go((q.clientX-r.left-PAD)/(r.width-2*PAD)*R.end)};f(e);$('tl').setPointerCapture(e.pointerId);$('tl').onpointermove=f;$('tl').onpointerup=()=>$('tl').onpointermove=null};
+for(const c of['map','zoom'])$(c).onclick=e=>{const r=$(c).getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,z=hit[c].map(q=>[q[0],Math.hypot(q[1]-x,q[2]-y)]).sort((a,b)=>a[1]-b[1])[0];if(z&&z[1]<22)pick(z[0]);else if(sel>=0)pick(sel)};
+onkeydown=e=>{if(view0!='race'||document.querySelector('dialog[open]')||/BUTTON|INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||$('dlg').open)return;if(e.key==' '){e.preventDefault();toggle()}if(e.key=='ArrowRight')go(t+1);if(e.key=='ArrowLeft')go(t-1)};onresize=()=>{if(R&&view0=='race'){layout();draw(0)}};
